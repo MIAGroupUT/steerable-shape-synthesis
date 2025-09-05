@@ -1,0 +1,14 @@
+title: Poster
+author: Carlos Scheidegger
+version: 1.0.0
+quarto-required: ">=1.4.415"
+contributes:
+  formats:
+    typst:
+      keep-typ: true
+      mainfont: "Alegreya Sans"
+      dpi: 300
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ
+
