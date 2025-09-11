@@ -384,12 +384,14 @@
 
   // Show main image
   align(center,
-  image(main_image, width: 110%)
+  image(main_image, width: 100%)
   )
+
+  v(-0.5in)
 
   // Start three column mode and configure paragraph properties.
   show: columns.with(num_columns, gutter: 64pt)
-  set par(justify: true, first-line-indent: 0em)
+  set par(justify: false, first-line-indent: 0em)
   show par: set block(spacing: 0.65em)
 
   // Display the keywords.
@@ -422,7 +424,7 @@
    title: [Steerable Anatomical Shape Synthesis with Implicit Neural Representations], 
   // TODO: use Quarto's normalized metadata.
    authors: [Bram de Wilde, Max T. Rietberg, Guillaume Lajoinie, Jelmer M. Wolterink], 
-   main_message: [#strong[Generate organs with independent control over anatomical features];], 
+   main_message: [#strong[Generate realistic anatomy with independent, steerable features];], 
    departments: [University of Twente, The Netherlands], 
    size: "33.1x46.8", 
 
@@ -488,24 +490,25 @@
 - Models are conditioned on three anatomical features:
 
 + Total thyroid volume.
-+ The area of the isthmus, the bridge between the two lobes.
-+ Symmetry, defined as the IoU with a mirrored shape.
++ The area of the isthmus: the bridge between the lobes.
++ Symmetry: defined as the IoU with a mirrored shape.
+
+= Correlation loss
+<correlation-loss>
+Our loss term minimizes the #emph[Pearson Correlation Coefficient] between fixed and trainable features.
 
 #v(100in)
 = Model
 <model>
 #box(image("images/architecture.png"))
 
-- Coordinate-based MLP models the SDF of shapes.
-- #text(fill: rgb("#d20f39"))[Anatomical] #text(fill: rgb("#04a5e5"))[features] are concatenated to the #text(fill: rgb("#fe640b"))[latent code].
+- Coordinate-based ($arrow(x)$) MLP models the shape’s SDF.
+- Anatomical features ($arrow(a)$) are added to the latent code ($arrow(z)$).
+- One MLP models all thyroids.
 
 #v(100in)
-= Correlation loss
-<correlation-loss>
-Our extra loss term minimizes the #emph[Pearson Correlation Coefficient] between fixed and trainable features.
-
-= Results
-<results>
-+ Shapes are #strong[realistic];.
+= Conclusions
+<conclusions>
++ Shapes are #strong[realistic];: randomly synthesized shapes are novel and follow the training distribution of volume, isthmus area and symmetry.
 + Shapes are #strong[steerable];: anatomical features of generated shapes correlate well with preset values.
-+ Anatomical features can be controlled #strong[independently];.
++ Anatomical features can be controlled #strong[independently];: changing one feature leaves the others unchanged.

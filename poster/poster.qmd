@@ -3,7 +3,7 @@ title: "Steerable Anatomical Shape Synthesis with Implicit Neural Representation
 from: markdown+emoji
 format:
   poster-typst: 
-    main-message: "**Generate organs with independent control over anatomical features**"
+    main-message: "**Generate realistic anatomy with independent, steerable features**"
     main-image: "images/edit-plot-sidebar.png"
     size: "33.1x46.8"
     poster-authors: "Bram de Wilde, Max T. Rietberg, Guillaume Lajoinie, Jelmer M. Wolterink"
@@ -30,8 +30,12 @@ format:
 - Models are conditioned on three anatomical features:
 
 1. Total thyroid volume.
-2. The area of the isthmus, the bridge between the two lobes.
-3. Symmetry, defined as the IoU with a mirrored shape.
+2. The area of the isthmus: the bridge between the lobes.
+3. Symmetry: defined as the IoU with a mirrored shape.
+
+# Correlation loss
+
+Our loss term minimizes the *Pearson Correlation Coefficient* between fixed and trainable features.
 
 ```{=typst} 
 #v(100in)
@@ -41,20 +45,16 @@ format:
 
 ![](images/architecture.png)
 
-- Coordinate-based MLP models the SDF of shapes.
-- [Anatomical]{style="color:#d20f39"} [features]{style="color:#04a5e5"} are concatenated to the [latent code]{style="color:#fe640b"}.
+- Coordinate-based ($\vec{x}$) MLP models the shape's SDF.
+- Anatomical features ($\vec{a}$) are added to the latent code ($\vec{z}$).
+- One MLP models all thyroids.
 
 ```{=typst} 
 #v(100in)
 ```
 
-# Correlation loss
+# Conclusions
 
-Our extra loss term minimizes the *Pearson Correlation Coefficient* between fixed and trainable features.
-
-
-# Results 
-
-1. Shapes are **realistic**.
+1. Shapes are **realistic**: randomly synthesized shapes are novel and follow the training distribution of volume, isthmus area and symmetry.
 2. Shapes are **steerable**: anatomical features of generated shapes correlate well with preset values.
-3. Anatomical features can be controlled **independently**.
+3. Anatomical features can be controlled **independently**: changing one feature leaves the others unchanged. 

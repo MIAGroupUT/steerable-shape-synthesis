@@ -211,12 +211,14 @@
 
   // Show main image
   align(center,
-  image(main_image, width: 110%)
+  image(main_image, width: 100%)
   )
+
+  v(-0.5in)
 
   // Start three column mode and configure paragraph properties.
   show: columns.with(num_columns, gutter: 64pt)
-  set par(justify: true, first-line-indent: 0em)
+  set par(justify: false, first-line-indent: 0em)
   show par: set block(spacing: 0.65em)
 
   // Display the keywords.
