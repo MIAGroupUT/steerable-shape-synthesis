@@ -474,7 +474,7 @@
    authors_font_size: 42, 
    main_message_font_size: 130, 
    heading_font_size: 55, 
-   body_font_size: 55, 
+   body_font_size: 50, 
 
   // Main font
    main_font: "Alegreya Sans", 
@@ -499,26 +499,43 @@
 
 #place(
   bottom + left,
-  dy: +14.5in,
-  dx: +0.5in,
-  image("images/edit-plot.svg", width: 195%),
+  dy: +15.2in,
+  dx: +0.8in,
+  image("images/edit-plot-with-arrows.png", width: 180%),
 )
 #colbreak()
 = Model
 <model>
 #box(image("images/architecture.png"))
 
-- Single coordinate-based ($arrow(x)$) MLP models all thyroids, encoding their SDF.
+- Single coordinate-based ($arrow(x)$) MLP ($f_theta$) models all thyroids, encoding their SDF.
 - Latent codes ($arrow(z)$) of size 64 are optimized during training.
 - Anatomical features ($arrow(a)$) are added to the latent code.
 
 #colbreak()
-= Disentanglement
-<disentanglement>
+= Loss and disentanglement
+<loss-and-disentanglement>
+Loss combines SDF accuracy, L2 regularization and correlation:
+
+#set text(
+  size: 45pt
+)
+$ cal(L) = & sum_(arrow(x) in X) lr(||) f_theta (arrow(x) \, arrow(z)) - S D F (arrow(x)) lr(||)_2^2\
+ & + lambda lr(||) arrow(z) lr(||)_2^2 + cal(L)_(c o r r) $
+
+#set text(
+  size: 50pt
+)
 Our loss term minimizes the #emph[Pearson Correlation Coefficient] between anatomical and latent features:
 
+#set text(
+  size: 45pt
+)
 $ cal(L)_(c o r r) = 1 / N sum_j^N lr(|frac(upright("Cov") (arrow(a) \, arrow(z)_j), sigma_a sigma_z)|) $
 
+#set text(
+  size: 50pt
+)
 = Results
 <results>
 + Shapes are #strong[realistic];: randomly synthesized shapes are novel and follow the training distribution of volume, isthmus area and symmetry.
@@ -532,7 +549,7 @@ INRs enable realistic and diverse synthesis of thyroids, with disentangled contr
 #set text(
   size: 38pt
 )
-#v(0.6in)
+#v(-0.1in)
 #strong[Acknowledgement]
 
 All authors acknowledge the funding from KWF, TKI-Life Sciences and Health and Seno Medical Instruments in project THYNAS+.
