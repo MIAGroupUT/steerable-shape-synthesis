@@ -141,7 +141,7 @@
   show figure.caption: set align(left)
 
   // Configure equation numbering and spacing.
-  set math.equation(numbering: "(1)")
+  // set math.equation(numbering: "(1)")
   show math.equation: set block(spacing: 0.65em)
 
   // Configure lists.
@@ -151,9 +151,9 @@
   // Configure headings.
   //set heading(numbering: "I.A.1.")
   set heading(numbering: "1.")
-  show heading: it => locate(loc => {
+  show heading: it =>  context{
     // Find out the final number of the heading counter.
-    let levels = counter(heading).at(loc)
+    let levels = counter(heading).get()
     let deepest = if levels != () {
       levels.last()
     } else {
@@ -190,7 +190,7 @@
       }
       _#(it.body):_
     ]
-  })
+  }
 
 
   stack(
@@ -210,9 +210,9 @@
   v(-0.8in)
 
   // Show main image
-  align(center,
-  image(main_image, width: 100%)
-  )
+  //align(center,
+  //image(main_image, width: 100%)
+  //)
 
   v(-0.5in)
 

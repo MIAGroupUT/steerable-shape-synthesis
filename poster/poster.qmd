@@ -1,12 +1,12 @@
 ---
-title: "Steerable Anatomical Shape Synthesis with Implicit Neural Representations"
+title: "Bram de Wilde^1^^,^^3^, Max T. Rietberg^2^, Guillaume Lajoinie^1^, Jelmer M. Wolterink^3^"
 from: markdown+emoji
 format:
   poster-typst: 
-    main-message: "**Generate realistic anatomy with independent, steerable features**"
+    main-message: "**Steerable Anatomical Shape Synthesis with Implicit Neural Representations**"
     main-image: "images/edit-plot-sidebar.png"
     size: "33.1x46.8"
-    poster-authors: "Bram de Wilde, Max T. Rietberg, Guillaume Lajoinie, Jelmer M. Wolterink"
+    poster-authors: "^1^Physics of Fluids Group, ^2^Multi-Modality Medical Imaging, ^3^Department of Applied Mathematics"
     departments: "University of Twente, The Netherlands"
     footer-url: "https://bramdewilde.com/shape-synthesis"
     footer-text: "contact@bramdewilde.com"
@@ -16,10 +16,10 @@ format:
     univ-logo-scale: "100"
     univ-logo-column-size: "4"
     title-column-size: "10"
-    main-message-font-size: "150"
-    title-font-size: "70"
+    main-message-font-size: "130"
+    title-font-size: "60"
     footer-url-font-size: "40"
-    authors-font-size: "45"
+    authors-font-size: "42"
     heading-font-size: "55"
     body-font-size: "55"
 ---

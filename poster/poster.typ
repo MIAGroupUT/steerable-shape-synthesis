@@ -421,10 +421,10 @@
 //   - https://github.com/typst/templates
 
 #show: doc => poster(
-   title: [Steerable Anatomical Shape Synthesis with Implicit Neural Representations], 
+   title: [Bram de Wilde#super[1,3];, Max T. Rietberg#super[2];, Guillaume Lajoinie#super[1];, Jelmer M. Wolterink#super[3];], 
   // TODO: use Quarto's normalized metadata.
-   authors: [Bram de Wilde, Max T. Rietberg, Guillaume Lajoinie, Jelmer M. Wolterink], 
-   main_message: [#strong[Generate realistic anatomy with independent, steerable features];], 
+   authors: [#super[1];Physics of Fluids Group, #super[2];Multi-Modality Medical Imaging, #super[3];Department of Applied Mathematics], 
+   main_message: [#strong[Steerable Anatomical Shape Synthesis with Implicit Neural Representations];], 
    departments: [University of Twente, The Netherlands], 
    size: "33.1x46.8", 
 
@@ -470,11 +470,11 @@
    title_column_size: 10, 
 
   // Font sizes (in pt)
-   title_font_size: 70, 
+   title_font_size: 60, 
    footer_url_font_size: 40, 
   
-   authors_font_size: 45, 
-   main_message_font_size: 150, 
+   authors_font_size: 42, 
+   main_message_font_size: 130, 
    heading_font_size: 55, 
    body_font_size: 55, 
 
