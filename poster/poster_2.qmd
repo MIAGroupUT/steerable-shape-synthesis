@@ -54,6 +54,10 @@ format:
 
 # Model
 
+```{=typst} 
+#v(-0.5in)
+```
+
 ![](images/architecture.png)
 
 - Single coordinate-based ($\vec{x}$) MLP ($f_{\theta}$) models all thyroids, encoding their SDF.

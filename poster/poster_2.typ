@@ -506,6 +506,7 @@
 #colbreak()
 = Model
 <model>
+#v(-0.5in)
 #box(image("images/architecture.png"))
 
 - Single coordinate-based ($arrow(x)$) MLP ($f_theta$) models all thyroids, encoding their SDF.
