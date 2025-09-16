@@ -522,7 +522,7 @@ Loss combines SDF accuracy, L2 regularization and correlation:
   size: 45pt
 )
 $ cal(L) = & sum_(arrow(x) in X) lr(||) f_theta (arrow(x) \, arrow(z)) - S D F (arrow(x)) lr(||)_2^2\
- & + lambda lr(||) arrow(z) lr(||)_2^2 + cal(L)_(c o r r) $
+ & + lambda lr(||) arrow(z) lr(||)_2^2 + mu cal(L)_(c o r r) $
 
 #set text(
   size: 50pt

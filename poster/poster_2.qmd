@@ -81,7 +81,7 @@ Loss combines SDF accuracy, L2 regularization and correlation:
 $$
 \begin{align}
 \mathcal{L} = &\sum_{\vec{x}\in X} ||f_{\theta}(\vec{x}, \vec{z}) - SDF(\vec{x})||_2^2\\
-&+ \lambda ||\vec{z}||_2^2 + \mathcal{L}_{corr}
+&+ \lambda ||\vec{z}||_2^2 + \mu\mathcal{L}_{corr}
 \end{align}
 $$
 
