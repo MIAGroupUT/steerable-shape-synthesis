@@ -4,13 +4,13 @@ from: markdown+emoji
 format:
   poster-typst: 
     main-message: "**Steerable Anatomical Shape Synthesis with Implicit Neural Representations**"
-    main-image: "images/edit-plot-sidebar.png"
+    main-image: ""
     size: "33.1x46.8"
     poster-authors: "^1^Physics of Fluids Group, ^2^Multi-Modality Medical Imaging, ^3^Department of Applied Mathematics"
     departments: "University of Twente, The Netherlands"
     footer-url: "https://bramdewilde.com/shape-synthesis"
     footer-text: "contact@bramdewilde.com"
-    footer-logo: "images/utwente-logo.png"
+    footer-logo: "images/logo/total.svg"
     footer-color: "ebcfb2"
     num-columns: "3"
     univ-logo-scale: "100"
@@ -21,8 +21,14 @@ format:
     footer-url-font-size: "40"
     authors-font-size: "42"
     heading-font-size: "55"
-    body-font-size: "55"
+    body-font-size: "50"
 ---
+
+# Intro
+
+- Diverse synthetic anatomy is key in virtual trials.
+- INRs can synthesize anatomy, but without explicit control over the outcome.
+- We add **steerability** to INRs, based on latent conditioning.
 
 # Data
 
@@ -33,28 +39,93 @@ format:
 2. The area of the isthmus: the bridge between the lobes.
 3. Symmetry: defined as the IoU with a mirrored shape.
 
-# Correlation loss
-
-Our loss term minimizes the *Pearson Correlation Coefficient* between fixed and trainable features.
+```{=typst} 
+#place(
+  bottom + left,
+  dy: +15.2in,
+  dx: +0.8in,
+  image("images/edit-plot-with-arrows.png", width: 180%),
+)
+```
 
 ```{=typst} 
-#v(100in)
+#colbreak()
 ```
 
 # Model
 
-![](images/architecture.png)
-
-- Coordinate-based ($\vec{x}$) MLP models the shape's SDF.
-- Anatomical features ($\vec{a}$) are added to the latent code ($\vec{z}$).
-- One MLP models all thyroids.
-
 ```{=typst} 
-#v(100in)
+#v(-0.5in)
 ```
 
-# Conclusions
+![](images/architecture.png)
+
+- Single coordinate-based ($\vec{x}$) MLP ($f_{\theta}$) models all thyroids, encoding their SDF.
+- Latent codes ($\vec{z}$) of size 64 are optimized during training.
+- Anatomical features ($\vec{a}$) are added to the latent code.
+
+```{=typst} 
+#colbreak()
+```
+
+# Loss and disentanglement
+
+Loss combines SDF accuracy, L2 regularization and correlation:
+
+```{=typst}
+#set text(
+  size: 45pt
+)
+```
+
+$$
+\begin{align}
+\mathcal{L} = &\sum_{\vec{x}\in X} ||f_{\theta}(\vec{x}, \vec{z}) - SDF(\vec{x})||_2^2\\
+&+ \lambda ||\vec{z}||_2^2 + \mu\mathcal{L}_{corr}
+\end{align}
+$$
+
+```{=typst}
+#set text(
+  size: 50pt
+)
+```
+
+Our loss term minimizes the *Pearson Correlation Coefficient* between anatomical and latent features:
+
+```{=typst}
+#set text(
+  size: 45pt
+)
+```
+
+$$
+\mathcal{L}_{corr} = \frac{1}{N}\sum_j^N \left|\frac{\text{Cov}(\vec{a}, \vec{z}_j)}{\sigma_{a}\sigma_{z}}\right|
+$$
+
+```{=typst}
+#set text(
+  size: 50pt
+)
+```
+
+# Results
 
 1. Shapes are **realistic**: randomly synthesized shapes are novel and follow the training distribution of volume, isthmus area and symmetry.
-2. Shapes are **steerable**: anatomical features of generated shapes correlate well with preset values.
-3. Anatomical features can be controlled **independently**: changing one feature leaves the others unchanged. 
+1. Shapes are **steerable**: anatomical features of generated shapes correlate well with preset values.
+1. Anatomical features can be controlled **independently**: changing one feature leaves the others unchanged. 
+
+# Conclusion
+
+INRs enable realistic and diverse synthesis of thyroids, with disentangled control over anatomical features.
+
+```{=typst}
+#set text(
+  size: 38pt
+)
+#v(-0.1in)
+```
+
+**Acknowledgement**
+
+All authors acknowledge the funding from KWF, TKI-Life Sciences and Health and Seno Medical Instruments in project THYNAS+.
