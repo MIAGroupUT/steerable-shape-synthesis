@@ -9,7 +9,7 @@ lightbox: true
 
 *Bram de Wilde, Max T. Rietberg, Guillaume Lajoinie, Jelmer M. Wolterink*
 
-:scroll: [Paper](https://arxiv.org/abs/2504.03313) | :newspaper_roll: [Poster]() | :floppy_disk: [Code](https://github.com/MIAGroupUT/steerable-shape-synthesis)  
+:scroll: [Paper](https://arxiv.org/abs/2504.03313) | :newspaper_roll: [Poster](https://raw.githubusercontent.com//MIAGroupUT/steerable-shape-synthesis/main/poster/poster.pdf) | :floppy_disk: [Code](https://github.com/MIAGroupUT/steerable-shape-synthesis)  
 
 [Physics of Fluids](https://pof.tnw.utwente.nl/)
 
