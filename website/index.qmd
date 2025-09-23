@@ -1,0 +1,95 @@
+---
+title: "Steerable Anatomical Shape Synthesis with Implicit Neural Representations"
+from: markdown+emoji
+format:
+  html: default
+toc: true
+lightbox: true
+---
+
+*Bram de Wilde, Max T. Rietberg, Guillaume Lajoinie, Jelmer M. Wolterink*
+
+:scroll: [Paper](https://arxiv.org/abs/2504.03313) | :newspaper_roll: [Poster]() | :floppy_disk: [Code](https://github.com/MIAGroupUT/steerable-shape-synthesis)  
+
+[Physics of Fluids](https://pof.tnw.utwente.nl/)
+
+[Multi-Modality Medical Imaging](https://www.utwente.nl/en/tnw/m3i/)
+
+[Mathematics of Imaging and AI](https://www.utwente.nl/en/eemcs/mia/)
+
+[University of Twente](https://utwente.nl/)
+
+# Introduction
+
+Evaluating new medical imaging techniques through patient trials is costly and risky.
+Physical phantoms help, but remain expensive to build accurately. 
+Virtual imaging trials - where both patients and scanners are simulated - offer a faster, safer, and cheaper alternative, provided the underlying anatomical models are realistic and diverse.
+
+Generative models can expand existing anatomical datasets, but uncontrolled randomness often fails to capture clinically relevant variations. To address this, we explore **implicit neural representations (INRs)** as a flexible way to model and control anatomical shapes, even with topological changes.
+
+As a case study, we focus on the thyroid gland, which varies widely across patients and is sometimes missing the connecting isthmus. 
+We show that INRs can synthesize anatomically plausible thyroids, while allowing control over features like volume, symmetry, and connectivity, paving the way for steerable, population-level anatomical models.
+
+# Methods
+
+### Data
+
+We train on a set of 353 thyroids from the TotalSegmentator dataset.
+For each thyroid, we sample the SDF values for 50,000 coordinates for training.
+40,000 coordinates are randomly sampled on the mesh surface and hence have an SDF of 0.
+The remaining 10,000 points are a random sample of the 40,000 surface points plus a randomly sampled displacement in each direction from a Gaussian distribution with a standard deviation of 0.1.
+
+### Anatomical features
+
+For each mesh, we extract three key anatomical features that describe the thyroid: thyroid **volume**, **isthmus area** (the bridge connecting the two lobes), and **symmetry**. 
+
+Volume is a natural measure for size variations. Furthermore, isthmus area allows for a continuous description from a split thyroid (area=0) to a connected one. 
+It is calculated as the thyroid area in the midsagittal plane.
+Finally, to characterize the large variation in symmetry in the dataset, we flip one half of the thyroid onto the other by mirroring at the midsagittal plane, and calculating the intersection over union between both halves.
+In this measure, a perfectly symmetric thyroid has a symmetry score of 1, whereas a completely asymmetric thyroid has a score of 0.
+
+### Loss and disentanglement
+
+To encourage disentanglemen, we introduce a new loss term which minimizes the Pearson Correlation Coefficient between fixed and trainable features:
+
+$$
+\mathcal{L}_{corr} = \frac{1}{N}\sum_j^N \left|\frac{\text{Cov}(\vec{z}_{fixed}, \vec{z}_{trainable,j})}{\sigma_{fixed}\sigma_{trainable}}\right|
+$$
+
+The full loss used to train the networks is similar to DeepSDF, but with our loss term added:
+
+$$
+\mathcal{L} = \sum_{\vec{x}\in X} ||f_{\theta}(\vec{x}, \vec{z}) - SDF(\vec{x})||_2^2+ \lambda ||\vec{z}||_2^2 + \mu\mathcal{L}_{corr}
+$$
+
+# Results
+
+### 1. Shapes are **realistic**.
+
+Comparison between volume, isthmus area and symmetry for the training data (blue) and 1000 randomly generated meshes using the \textit{baseline} model (red). The dark red denotes the overlap of both distributions.
+
+![](images/hists.png)
+
+### 2. Shapes are **steerable**.
+
+The plot below shows the correlation between conditioned features, i.e. features passed in the latent code during generation, and actual generated features for 1000 randomly generated thyroids.
+Volume and isthmus area correlate well, showing that the synthesis is steerable to a large degree.
+Symmetry is a more difficult feature and this shows in a lower correlation coefficient.
+Adding our correlation loss during training (bottom row) improves correlation for isthmus area and symmetry.
+
+![](images/correlation_combined.png)
+
+### 3. Anatomical features can be controlled **independently**.
+
+To demonstrate that the models have disentangled the anatomical features, we edited a single training mesh.
+To do this, we take the optimized latent code and separately change only the volume, isthmus area and symmetry scalar of the latent code.
+The plot below shows that indeed only the features we change in the latent code are the features that change in the resulting shapes.
+
+![](images/edit-plot-with-arrows.png)
+
+# Conclusion
+
+We show that INRs are capable of synthesizing anatomically accurate thyroid glands, including the ability to model topological changes across a patient population.
+By conditioning the models on volume, isthmus area, and symmetry, it is possible to synthesize thyroids in a controlled manner. 
+While prior work has shown that anatomy synthesis with INRs can be conditioned on explicit patient characteristics, we here show that explicitly minimizing the correlation between fixed and trainable features enables disentanglement of these features in the latent space.
+The resulting model can be used to generate patient cohorts with specific anatomical characteristics and allows editing anatomical features of existing thyroids with a high degree of independence.
